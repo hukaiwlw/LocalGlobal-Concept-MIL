@@ -2,7 +2,7 @@
 
 Official code repository for:
 > **Semantic-Guided Local--Global Multi-Instance Fusion for Label-Efficient 3D Chest CT Diagnosis**  
-> Kai Hu (School of Automation and Intelligent Science, Jiangnan University, Wuxi 214122, China)
+> Kai Hu (Jiangnan University) and Ruying Zhu (Xin'an Street Community Health Service Center of Xinwu District)
 
 [![GitHub](https://img.shields.io/badge/GitHub-hukaiwlw%2FLocalGlobal--Concept--MIL-blue)](https://github.com/hukaiwlw/LocalGlobal-Concept-MIL)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-jikehukai%2FLocalGlobal--Concept--MIL--Artifacts-yellow)](https://huggingface.co/datasets/jikehukai/LocalGlobal-Concept-MIL-Artifacts)
