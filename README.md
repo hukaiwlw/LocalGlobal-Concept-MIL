@@ -5,7 +5,7 @@ Official code repository for:
 > Kai Hu (School of Automation and Intelligent Science, Jiangnan University, Wuxi 214122, China)
 
 [![GitHub](https://img.shields.io/badge/GitHub-hukaiwlw%2FLocalGlobal--Concept--MIL-blue)](https://github.com/hukaiwlw/LocalGlobal-Concept-MIL)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-Feature%20Caches%20%26%20Weights-yellow)](https://huggingface.co/hukaiwlw)
+[![HuggingFace](https://img.shields.io/badge/HuggingFace-jikehukai%2FLocalGlobal--Concept--MIL--Artifacts-yellow)](https://huggingface.co/datasets/jikehukai/LocalGlobal-Concept-MIL-Artifacts)
 
 ---
 

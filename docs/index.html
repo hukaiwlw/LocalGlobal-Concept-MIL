@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local–Global Concept MIL | Label-Efficient 3D Chest CT Diagnosis</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 2.15rem;
+      line-height: 1.25;
+      margin: 0 0 14px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .authors {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .affil {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { opacity: 0.92; color: #fff; }
+    section { margin-top: 40px; }
+    h2 {
+      font-size: 1.45rem;
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+    .hero-fig, .fig-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 22px 0;
+    }
+    .fig-box img, .hero-fig img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    .caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .card .val { font-size: 1.55rem; font-weight: 750; color: var(--accent); margin: 4px 0; }
+    .card .sub { font-size: 0.86rem; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: var(--surface); font-weight: 650; }
+    tr.highlight { background: var(--accent-soft); font-weight: 600; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .copy-wrap { position: relative; }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Semantic-Guided Local–Global Multi-Instance Fusion for Label-Efficient 3D Chest CT Diagnosis</h1>
+      <div class="authors">Kai Hu<sup>1,*</sup></div>
+      <div class="affil">
+        <sup>1</sup>School of Automation and Intelligent Science, Jiangnan University, Wuxi 214122, China<br />
+        <sup>*</sup>Corresponding author: <code>hukai_wlw@jiangnan.edu.cn</code>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/hukaiwlw/LocalGlobal-Concept-MIL" target="_blank">GitHub Code</a>
+        <a class="btn" href="https://huggingface.co/datasets/jikehukai/LocalGlobal-Concept-MIL-Artifacts" target="_blank">HuggingFace Caches &amp; Predictions</a>
+        <a class="btn" href="#bibtex">BibTeX</a>
+      </div>
+    </header>
+
+    <section>
+      <div class="hero-fig">
+        <img src="assets/fig1_framework.jpg" alt="Overview of Local-Global Concept MIL" />
+        <div class="caption">
+          <strong>Figure 1.</strong> Overview of <strong>Local–Global Concept MIL</strong>. Frozen <code>BiomedCLIP</code> extracts slice-level global <code>[CLS]</code> embeddings <em>G<sub>i</sub></em> and 14&times;14 spatial patch tokens <em>P<sub>i</sub></em> across <em>S</em> axial slices. Fixed medical concept prompts (<em>t<sub>c</sub><sup>+</sup>, t<sub>c</sub><sup>&minus;</sup></em>) query <em>P<sub>i</sub></em> via <em>q<sub>c</sub><sup>+</sup></em> (volumetric attention) and &Delta;<em>q<sub>c</sub></em> (dot-product contrast), and fuse with global priors and zero-initialized visual residuals in logit space (145,097 trainable parameters on 18-class CT-RATE).
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Abstract</h2>
+      <p>
+        Label-efficient diagnosis from 3D volumetric chest CT remains challenging under scarce patient-level annotations, particularly for multi-label abnormality screening. Purely visual MIL methods overfit when labeled scans are limited, while existing VLM adapters pool whole-slice <code>[CLS]</code> embeddings and blur small focal lesions. We propose <strong>Local–Global Concept MIL</strong>, a fixed medical text prior-guided local–global visual feature fusion framework built upon frozen <code>BiomedCLIP</code>. Without requiring patient-specific clinical reports, our method uses fixed class-specific positive and negative medical concept prompts to query 14&times;14 spatial patch tokens across all volumetric slices (<em>S</em> &times; 196 patches per scan), fusing local concept embeddings and contrast scores with slice-level global priors and zero-initialized residual heads.
+      </p>
+      <div class="metrics-grid">
+        <div class="card">
+          <div class="label">CT-RATE 2% (48 pts)</div>
+          <div class="val">0.7206 AUC</div>
+          <div class="sub">mAP 0.3792 &middot; Val-F1 0.4217 (15 runs)</div>
+        </div>
+        <div class="card">
+          <div class="label">CT-RATE 5% (120 pts)</div>
+          <div class="val">0.7381 AUC</div>
+          <div class="sub">mAP 0.4041 &middot; Val-F1 0.4393 (15 runs)</div>
+        </div>
+        <div class="card">
+          <div class="label">COVID-CT 5% (11 pts/fold)</div>
+          <div class="val">0.7918 AUC</div>
+          <div class="sub">mAP 0.6464 (5-fold CV, N=372)</div>
+        </div>
+        <div class="card">
+          <div class="label">STOIC2021 5% / 10%</div>
+          <div class="val">0.6904 / 0.6972</div>
+          <div class="sub">Highest BalAcc &amp; Spec@0.5 (N=397)</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>14&times;14 Spatial Concept-Query Mechanism</h2>
+      <div class="fig-box">
+        <img src="assets/fig2_concept_query.jpg" alt="14x14 Spatial Concept-Query Mechanism" />
+        <div class="caption">
+          <strong>Figure 2.</strong> Detailed 14&times;14 spatial concept-query mechanism: <em>q<sub>c</sub><sup>+</sup></em> computes joint volumetric softmax attention <em>w<sub>i,c</sub></em> across all <em>S</em> &times; 196 patches (&tau;=0.05), while &Delta;<em>q<sub>c</sub></em> = <em>q<sub>c</sub><sup>+</sup></em> &minus; <em>q<sub>c</sub><sup>&minus;</sup></em> computes dot-product contrast scores <em>s<sub>i,c</sub></em> alongside focused concept embeddings <em>f<sub>i,c</sub></em>.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Experimental Results</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>CT-RATE Budget</th>
+            <th>Method</th>
+            <th>Test Macro-AUC</th>
+            <th>Test mAP</th>
+            <th>Val-Tuned Macro-F1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2% (48 pts)</td><td>ABMIL</td><td>0.6856 &plusmn; 0.0231</td><td>0.3443 &plusmn; 0.0199</td><td>0.3960 &plusmn; 0.0162</td></tr>
+          <tr><td>2% (48 pts)</td><td>Transformer-MIL</td><td>0.6864 &plusmn; 0.0237</td><td>0.3462 &plusmn; 0.0125</td><td>0.3966 &plusmn; 0.0153</td></tr>
+          <tr><td>2% (48 pts)</td><td>DSMIL-inspired</td><td>0.6888 &plusmn; 0.0180</td><td>0.3485 &plusmn; 0.0138</td><td>0.3970 &plusmn; 0.0132</td></tr>
+          <tr><td>2% (48 pts)</td><td>CLIP-Adapter (bag-adapted)</td><td>0.6999 &plusmn; 0.0021</td><td>0.3452 &plusmn; 0.0027</td><td>0.4058 &plusmn; 0.0052</td></tr>
+          <tr class="highlight"><td>2% (48 pts)</td><td>Local–Global Concept MIL (Ours)</td><td>0.7206 &plusmn; 0.0088</td><td>0.3792 &plusmn; 0.0109</td><td>0.4217 &plusmn; 0.0084</td></tr>
+          <tr><td>5% (120 pts)</td><td>ABMIL</td><td>0.7201 &plusmn; 0.0130</td><td>0.3735 &plusmn; 0.0136</td><td>0.4212 &plusmn; 0.0090</td></tr>
+          <tr><td>5% (120 pts)</td><td>Transformer-MIL</td><td>0.7233 &plusmn; 0.0103</td><td>0.3731 &plusmn; 0.0136</td><td>0.4219 &plusmn; 0.0110</td></tr>
+          <tr><td>5% (120 pts)</td><td>DSMIL-inspired</td><td>0.7229 &plusmn; 0.0130</td><td>0.3822 &plusmn; 0.0108</td><td>0.4215 &plusmn; 0.0104</td></tr>
+          <tr><td>5% (120 pts)</td><td>CLIP-Adapter (bag-adapted)</td><td>0.7085 &plusmn; 0.0029</td><td>0.3509 &plusmn; 0.0032</td><td>0.4125 &plusmn; 0.0061</td></tr>
+          <tr class="highlight"><td>5% (120 pts)</td><td>Local–Global Concept MIL (Ours)</td><td>0.7381 &plusmn; 0.0097</td><td>0.4041 &plusmn; 0.0134</td><td>0.4393 &plusmn; 0.0105</td></tr>
+        </tbody>
+      </table>
+
+      <div class="fig-box">
+        <img src="assets/fig2_main_and_crossover.png" alt="Main Comparison, Masking, and Crossover" />
+        <div class="caption">
+          <strong>Figure 3.</strong> (a) CT-RATE 18-class Macro-AUC across 15 paired runs; (b) monotonic AUC drop under trained-checkpoint local-branch masking; (c) binary sample-efficiency crossover on STOIC2021 (<em>N</em>=397).
+        </div>
+      </div>
+
+      <div class="fig-box">
+        <img src="assets/fig3_ctrate_per_class_gain.png" alt="Per-Class mAP Gains" />
+        <div class="caption">
+          <strong>Figure 4.</strong> Per-abnormality mAP gain (<code>local_real &minus; global_only</code>) across all 18 CT-RATE findings (improving on 13/18 findings at 2% and 12/18 at 5%).
+        </div>
+      </div>
+
+      <div class="fig-box">
+        <img src="assets/fig4_concept_heatmaps.png" alt="Concept Attention Heatmaps" />
+        <div class="caption">
+          <strong>Figure 5.</strong> Qualitative 14&times;14 concept-attention maps <em>w<sub>i,c</sub></em> on selected CT-RATE slices.
+        </div>
+      </div>
+    </section>
+
+    <section id="bibtex">
+      <h2>Citation</h2>
+      <div class="copy-wrap">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText)">Copy</button>
+        <pre id="bib">@article{hu2026localglobal,
+  title={Semantic-Guided Local--Global Multi-Instance Fusion for Label-Efficient 3D Chest CT Diagnosis},
+  author={Hu, Kai},
+  journal={arXiv preprint},
+  year={2026}
+}</pre>
+      </div>
+    </section>
+
+    <footer>
+      Code released under MIT License &middot; Derived feature caches &amp; predictions released under CC BY-NC 4.0.
+    </footer>
+  </div>
+</body>
+</html>
