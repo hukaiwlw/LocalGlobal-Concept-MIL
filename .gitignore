@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pt
+*.pth
+*.npz
+*.npy
+*.nii.gz
+*.log
+*.pdf
+.DS_Store
